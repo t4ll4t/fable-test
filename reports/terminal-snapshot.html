@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 · Terminal Snapshot — PUBLIC ALPHA TERMINAL</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="chapter-page">
+<canvas id="bg-particles" aria-hidden="true"></canvas>
+<div class="grid-overlay" aria-hidden="true"></div>
+<nav class="page-nav">
+  <a class="pn-home" href="../index.html">⌂ TERMINAL</a>
+  <a href="market-brief.html">← 03 BRIEF</a>
+  <a href="../latest_snapshot.csv">CSV ↓</a>
+  <a class="pn-next" href="fable-test.html">NEXT: 05 FABLE REPORT →</a>
+</nav>
+<main>
+<header class="page-hero">
+  <span class="chapter-num" aria-hidden="true">04</span>
+  <p class="kicker">CHAPTER 04 · RAW STATE</p>
+  <h1 class="kinetic chapter-title">Terminal Snapshot</h1>
+  <p class="sub">The exact text the CLI prints, plus the CSV behind every number.</p>
+</header>
+<section class="panel reveal">
+<h2>Terminal Snapshot — 2026-06-09 21:54</h2>
+<blockquote>Data: live public endpoints (see SOURCES.md).</blockquote>
+<pre><code>=== MARKET MONITOR ===
+SYMBOL          LAST       1D        5D       20D      DD60   VOL20  SOURCE
+NVDA          208.19   -0.22%    -6.57%    -5.13%   -11.69%   2.86%  yahoo
+AAPL          290.55   -3.64%    -7.82%    -0.73%    -7.82%   1.47%  yahoo
+META          584.59   -0.14%    -2.18%    -2.38%   -15.10%   2.29%  yahoo
+GOOGL         364.26   +0.26%    +0.67%    -6.27%    -9.53%   1.84%  yahoo
+PLTR          132.07   -3.22%   -13.21%    -3.52%   -17.89%   3.96%  yahoo
+ADBE          237.88   -2.90%    -9.24%    -3.36%   -13.19%   3.18%  yahoo
+ASML         1777.77   +1.64%    +4.25%   +13.54%    +0.00%   3.41%  yahoo
+MSFT          403.41   -2.02%    -8.59%    -2.24%   -12.40%   2.33%  yahoo
+AMZN          244.19   -0.42%    -4.81%    -9.22%   -11.20%   1.71%  yahoo
+ORCL          205.81   -2.84%   -15.85%    +6.18%   -17.06%   4.94%  yahoo
+XAU/USD      4284.80   -1.18%    -4.55%    -9.20%   -14.32%   1.18%  yahoo
+XAG/USD        65.46   -4.33%   -13.08%   -23.43%   -26.36%   3.06%  yahoo
+US10Y           4.53   -0.53%    +1.64%    +2.68%    -2.98%   1.08%  yahoo
+</code></pre>
+<pre><code>=== AI CAPEX EXPECTATIONS MONITOR ===
+Stress score: 44.2 / 100  -&gt;  ELEVATED — marginal capital getting pricier
+
+Components (0=calm, 100=max stress):
+  semi_momentum             36.0  #######
+  hyperscaler_dispersion    54.2  ##########
+  rate_pressure             62.0  ############
+  defensive_bid              0.0
+  valuation_sensitivity     68.8  #############
+  concentration_risk        38.8  #######
+
+Inputs: 13 series, sources: yahoo
+</code></pre>
+<pre><code>=== WATCHLIST ANALYTICS (20d momentum rank) ===
+ 1. ASML     +13.54%  vol 3.41%
+ 2. ORCL      +6.18%  vol 4.94%
+ 3. AAPL      -0.73%  vol 1.47%
+ 4. MSFT      -2.24%  vol 2.33%
+ 5. META      -2.38%  vol 2.29%
+ 6. ADBE      -3.36%  vol 3.18%
+ 7. PLTR      -3.52%  vol 3.96%
+ 8. NVDA      -5.13%  vol 2.86%
+ 9. GOOGL     -6.27%  vol 1.84%
+10. AMZN      -9.22%  vol 1.71%
+</code></pre>
+<p><a href="../latest_snapshot.csv">Download latest_snapshot.csv</a> — every series, every return, every source label.</p>
+</section>
+</main>
+<footer class="reveal"><p>PUBLIC ALPHA TERMINAL — chapter 04 of 05 · public data only · not investment advice</p></footer>
+<script src="../app.js"></script>
+</body>
+</html>

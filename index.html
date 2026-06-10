@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUBLIC ALPHA TERMINAL — Sahil's AI Capex Command Center</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+<canvas id="bg-particles" aria-hidden="true"></canvas>
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<!-- ============ SPLASH / IDENTITY SEQUENCE ============ -->
+<div id="splash" role="dialog" aria-label="terminal entry gate">
+  <div class="splash-scan" aria-hidden="true"></div>
+  <div class="splash-inner">
+    <p class="splash-kicker">// BOOT SEQUENCE · STUDENT RESEARCH WORKSTATION</p>
+    <h1 id="splash-title" class="kinetic">I am Sahil's public alpha terminal</h1>
+    <p class="splash-sub">finance × AI capex · public data only · anything not live is labeled
+      <span class="badge sample">SAMPLE</span></p>
+    <div id="boot-lines" class="boot-lines" aria-live="polite"></div>
+    <div id="enter-gate" class="enter-gate hidden">
+      <button id="enter-sound" class="gate-btn" type="button">ENTER WITH SOUND</button>
+      <button id="enter-silent" class="gate-btn ghost" type="button">ENTER WITHOUT SOUND</button>
+      <p class="gate-note">sound is synthesized in-browser with WebAudio after you click —
+        no audio files, nothing autoplays</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROGRESS RAIL ============ -->
+<nav id="progress-rail" aria-label="chapter navigation">
+  <div class="rail-track"><div id="scroll-progress"></div></div>
+  <a href="#ch-command" class="rail-dot" data-rail="ch-command"><span>01</span>COMMAND</a>
+  <a href="#ch-capex" class="rail-dot" data-rail="ch-capex"><span>02</span>CAPEX</a>
+  <a href="#ch-brief" class="rail-dot" data-rail="ch-brief"><span>03</span>BRIEF</a>
+  <a href="#ch-snapshot" class="rail-dot" data-rail="ch-snapshot"><span>04</span>SNAPSHOT</a>
+  <a href="#ch-fable" class="rail-dot" data-rail="ch-fable"><span>05</span>FABLE</a>
+</nav>
+
+<!-- ============ TOP NAV ============ -->
+<header id="topnav">
+  <span class="brand blink-caret">PUBLIC ALPHA TERMINAL <span class="ver" id="hero-version"></span></span>
+  <nav class="topnav-links">
+    <a href="#ch-command">01 COMMAND</a>
+    <a href="reports/ai-capex-monitor.html">02 CAPEX</a>
+    <a href="reports/market-brief.html">03 BRIEF</a>
+    <a href="reports/terminal-snapshot.html">04 SNAPSHOT</a>
+    <a href="reports/fable-test.html">05 FABLE</a>
+  </nav>
+  <button id="sound-toggle" type="button" aria-pressed="false" title="toggle synthesized sound">
+    <span class="st-icon" aria-hidden="true">◌</span> SOUND <span id="sound-state">OFF</span>
+  </button>
+</header>
+
+<!-- ============ TICKER TAPE ============ -->
+<div class="tape-wrap" id="ticker-tape">
+  <div class="tape" id="tape-track" aria-label="market ticker tape"></div>
+</div>
+
+<main>
+<!-- ============ CHAPTER 01 — COMMAND CENTER ============ -->
+<section class="chapter" id="ch-command" data-chapter="01">
+  <div class="chapter-sticky">
+    <span class="chapter-num parallax" data-depth="-0.18" aria-hidden="true">01</span>
+    <div class="chapter-head">
+      <p class="kicker">CHAPTER 01 · LIVE WORKSTATION</p>
+      <h2 class="kinetic chapter-title" data-kinetic>Command Center</h2>
+      <p class="sub">Finance <span class="x">×</span> AI Capex — <span class="glow">the whole stack on one screen</span>.
+        Free/public data only. Anything not fetched live is flagged
+        <span class="badge sample">SAMPLE</span> — nothing is fabricated.</p>
+      <p class="meta" id="hero-meta">loading data.json…</p>
+      <div class="sample-banner hidden" id="sample-banner">
+        ⚠ One or more inputs are SAMPLE data — treat readings as a methodology demo, not live markets.
+      </div>
+    </div>
+    <div class="hero-map parallax" data-depth="0.08">
+      <svg id="network-map" viewBox="0 0 520 460" role="img"
+           aria-label="animated orbital market map of the watchlist"></svg>
+    </div>
+  </div>
+
+  <section class="panel reveal" id="stress-panel">
+    <h2><span class="tick">▮</span> AI CAPEX STRESS GAUGE</h2>
+    <div class="stress-grid">
+      <div class="gauge-wrap">
+        <svg id="stress-gauge" viewBox="0 0 260 160" role="img" aria-label="AI capex stress gauge">
+          <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 230 140" />
+          <path class="gauge-fill" id="gauge-fill" d="M 30 140 A 100 100 0 0 1 230 140" />
+          <line id="gauge-needle" x1="130" y1="140" x2="130" y2="55" />
+          <circle cx="130" cy="140" r="7" class="gauge-hub"/>
+        </svg>
+        <div class="gauge-readout">
+          <span class="big-num" id="stress-score">--</span><span class="of">/100</span>
+          <p class="stress-label" id="stress-label">—</p>
+        </div>
+      </div>
+      <div class="components" id="components">
+        <h3>COMPONENTS <span class="dim">(0 = calm · 100 = max stress)</span></h3>
+        <div id="component-bars"></div>
+      </div>
+    </div>
+    <p class="footnote" id="stress-footnote"></p>
+  </section>
+
+  <section class="panel reveal" id="market-panel">
+    <h2><span class="tick">▮</span> MARKET MONITOR <span class="dim" id="market-src"></span></h2>
+    <div class="card-grid" id="market-cards"></div>
+  </section>
+
+  <!-- Bloomberg-style terminal shell (inspired skin, no trademarks/assets) -->
+  <section class="panel reveal bbg-shell" id="bbg-terminal">
+    <h2><span class="tick">▮</span> TERMINAL SHELL — US × INDIA UNIVERSE</h2>
+    <div class="terminal-command-bar" id="terminal-command-bar">
+      <span class="cmd-prompt" aria-hidden="true">&gt;</span>
+      <input id="cmd-input" type="text" autocomplete="off" spellcheck="false"
+             placeholder="TYPE TICKER + <GO>  ·  e.g. NVDA <GO> or RELIANCE.NS <GO>"
+             aria-label="terminal command line">
+      <button id="cmd-go" type="button" class="go-key">&lt;GO&gt;</button>
+    </div>
+    <div class="function-strip" id="function-strip" role="toolbar" aria-label="function keys">
+      <button type="button" class="fkey" data-fn="heat"><b>F1</b> HEAT</button>
+      <button type="button" class="fkey" data-fn="grid"><b>F2</b> GRID</button>
+      <button type="button" class="fkey" data-fn="geo"><b>F3</b> GEO</button>
+      <button type="button" class="fkey" data-fn="flow"><b>F4</b> FLOW</button>
+      <span class="fkey-note">prices attempt live refresh every 5 seconds — when blocked,
+        the last generated snapshot is shown with its source label. nothing is fabricated.</span>
+    </div>
+
+    <h3 class="bbg-h3">MARKET HEATMAP <span class="dim" id="heatmap-status"></span></h3>
+    <div class="market-heatmap" id="market-heatmap" role="grid" aria-label="market heatmap"></div>
+
+    <h3 class="bbg-h3">SECURITY MASTER <span class="dim">click a row for the deep dive</span></h3>
+    <div class="security-master" id="security-master" role="grid" aria-label="security master grid"></div>
+
+    <h3 class="bbg-h3">GEOPOLITICS / TANKER WATCH</h3>
+    <div class="geo-tanker-panel" id="geo-tanker-panel">
+      <div class="tanker-state" id="tanker-state"></div>
+      <div class="geo-events" id="geo-events"></div>
+    </div>
+  </section>
+
+  <!-- deep-dive drawer: fundamental + technical lens + supply chain flow map -->
+  <aside class="deep-dive-drawer" id="deep-dive-drawer" aria-hidden="true" aria-label="security deep dive">
+    <div class="drawer-head">
+      <span id="dd-symbol" class="dd-symbol">—</span>
+      <span id="dd-name" class="dd-name"></span>
+      <button id="dd-close" type="button" class="dd-close" aria-label="close deep dive">ESC ✕</button>
+    </div>
+    <div class="drawer-body">
+      <section class="fundamental-lens" id="fundamental-lens">
+        <h4>FUNDAMENTAL LENS</h4>
+        <div id="fundamental-body"></div>
+      </section>
+      <section class="technical-lens" id="technical-lens">
+        <h4>TECHNICAL / FRACTAL LENS</h4>
+        <div id="technical-body"></div>
+      </section>
+      <section class="supply-chain" id="supply-chain">
+        <h4>SUPPLIER → COMPANY → CONSUMER FLOW
+          <span class="dim">conceptual map · <span class="supplier-node legend-chip">supplier-node</span>
+          <span class="consumer-node legend-chip">consumer-node</span></span></h4>
+        <svg id="supply-chain-map" class="supply-chain-map" viewBox="0 0 720 300" role="img"
+             aria-label="animated supplier to consumer flow map"></svg>
+      </section>
+    </div>
+  </aside>
+
+  <section class="panel reveal" id="momentum-panel">
+    <h2><span class="tick">▮</span> WATCHLIST ANALYTICS — 20D MOMENTUM RANK</h2>
+    <div class="split">
+      <div id="momentum-bars" class="momentum"></div>
+      <div class="risk-box" id="risk-box"><h3>PORTFOLIO / WATCHLIST RISK</h3><dl id="risk-stats"></dl></div>
+    </div>
+  </section>
+
+  <section class="panel reveal" id="macro-panel">
+    <h2><span class="tick">▮</span> MACRO &amp; METALS</h2>
+    <div class="split">
+      <div class="macro-box" id="macro-box"></div>
+      <div class="metals-box" id="metals-box"></div>
+    </div>
+  </section>
+
+  <section class="panel reveal" id="expectations-panel">
+    <h2><span class="tick">▮</span> EXPECTATIONS INVESTING DRILL</h2>
+    <p class="dim">What the price implies, and the variable that breaks the thesis. Analytical framing — not market data.</p>
+    <div class="exp-grid" id="exp-grid"></div>
+  </section>
+</section>
+
+<!-- ============ CHAPTER 02 — AI CAPEX MONITOR ============ -->
+<section class="chapter chapter-alt" id="ch-capex" data-chapter="02">
+  <div class="chapter-sticky">
+    <span class="chapter-num parallax" data-depth="-0.18" aria-hidden="true">02</span>
+    <div class="chapter-head">
+      <p class="kicker">CHAPTER 02 · METHODOLOGY DEEP-DIVE</p>
+      <h2 class="kinetic chapter-title" data-kinetic>AI Capex Monitor</h2>
+      <p class="sub">A six-component stress score for the marginal dollar funding the AI build-out:
+        semi momentum, hyperscaler dispersion, rate pressure, defensive bid,
+        valuation sensitivity, concentration risk.</p>
+      <a class="chapter-link reveal" href="reports/ai-capex-monitor.html">
+        <span class="cl-num">02</span>
+        <span class="cl-body"><b>OPEN THE MONITOR</b>
+        <i>full component table · inputs · weights · stress read-through</i></span>
+        <span class="cl-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 03 — MARKET BRIEF ============ -->
+<section class="chapter" id="ch-brief" data-chapter="03">
+  <div class="chapter-sticky">
+    <span class="chapter-num parallax" data-depth="-0.18" aria-hidden="true">03</span>
+    <div class="chapter-head">
+      <p class="kicker">CHAPTER 03 · DAILY READ</p>
+      <h2 class="kinetic chapter-title" data-kinetic>Market Brief</h2>
+      <p class="sub">Market monitor, macro dashboard, metals / debasement hedge and
+        equal-weight watchlist risk — the daily desk note, rendered as a page.</p>
+      <a class="chapter-link reveal" href="reports/market-brief.html">
+        <span class="cl-num">03</span>
+        <span class="cl-body"><b>OPEN THE BRIEF</b>
+        <i>monitor table · US10Y read-through · gold/silver ratio · risk block</i></span>
+        <span class="cl-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 04 — TERMINAL SNAPSHOT ============ -->
+<section class="chapter chapter-alt" id="ch-snapshot" data-chapter="04">
+  <div class="chapter-sticky">
+    <span class="chapter-num parallax" data-depth="-0.18" aria-hidden="true">04</span>
+    <div class="chapter-head">
+      <p class="kicker">CHAPTER 04 · RAW STATE</p>
+      <h2 class="kinetic chapter-title" data-kinetic>Terminal Snapshot</h2>
+      <p class="sub">The exact text the CLI prints — momentum ranks, stress components,
+        ASCII bars — plus the machine-readable CSV behind every number.</p>
+      <a class="chapter-link reveal" href="reports/terminal-snapshot.html">
+        <span class="cl-num">04</span>
+        <span class="cl-body"><b>OPEN THE SNAPSHOT</b>
+        <i>full CLI dump · momentum rank · component bars</i></span>
+        <span class="cl-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-link reveal csv" href="latest_snapshot.csv">
+        <span class="cl-num">CSV</span>
+        <span class="cl-body"><b>DOWNLOAD latest_snapshot.csv</b>
+        <i>every series, every return, every source label</i></span>
+        <span class="cl-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 05 — FABLE TEST REPORT ============ -->
+<section class="chapter" id="ch-fable" data-chapter="05">
+  <div class="chapter-sticky">
+    <span class="chapter-num parallax" data-depth="-0.18" aria-hidden="true">05</span>
+    <div class="chapter-head">
+      <p class="kicker">CHAPTER 05 · PROVENANCE</p>
+      <h2 class="kinetic chapter-title" data-kinetic>Fable Test Report</h2>
+      <p class="sub">What was asked of the model, what was shipped, how it was verified —
+        test counts, HTTP sanity checks, and the data-discipline contract.</p>
+      <a class="chapter-link reveal" href="reports/fable-test.html">
+        <span class="cl-num">05</span>
+        <span class="cl-body"><b>OPEN THE REPORT</b>
+        <i>five artifacts · verification log · data discipline</i></span>
+        <span class="cl-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATA HONESTY ============ -->
+<section class="panel reveal" id="sources-panel">
+  <h2><span class="tick">▮</span> DATA HONESTY</h2>
+  <p>Sources in this snapshot: <span id="source-list" class="mono"></span></p>
+  <p class="dim">Order of trust: Stooq CSV → Yahoo chart JSON → deterministic SAMPLE
+     fallback (always labeled). Generated <span id="gen-time" class="mono"></span>
+     by <code>python terminal.py --web</code>.</p>
+</section>
+</main>
+
+<footer class="reveal">
+  <p>PUBLIC ALPHA TERMINAL — Sahil's student research workstation · public data only · not investment advice</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
